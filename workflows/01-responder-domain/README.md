@@ -10,7 +10,7 @@ Our approach comprises three main design steps (**Fig. 1b**).
 
 In the first case, the study selected a previously designed α/β scaffold (PDB **2MR6**), with a C-terminal helix packs against a β-sheet core in the closed state. Its position allows insertion of the sensor domain in the loop connecting the core and the helix of the scaffold. Responder domains bearing a C-terminal α-helical switchable element are ideally suited for caging functional linear epitopes.
 
-In the second case, the study selected a *de novo* designed miniprotein binder targeting GPCRs (...
+In the second case, we sought to expand the functional repertoire of our platform by designing proteins whose binding activity is inhibited, rather than enhanced, with light. To this end, the study selected a *de novo* designed miniprotein binder targeting the G-protein-coupled receptor CXCR4 (Muratspahić, E., Feldman, D., Kim, D.E. et al. De novo design of miniproteins targeting GPCRs. Nature 656, 1044–1053 (2026)). Compared to the first case, the responder domain is now intrinsically functional, and the sensor-driven conformational change is expected to disrupt its structure, and therefore its activity.
 
 | Stage | Procedure reported in the manuscript | Result |
 | --- | --- | --- |
