@@ -6,11 +6,9 @@ Our approach comprises three main design steps (**Fig. 1b**).
 
 **Step 1: De novo design of the responder domain.** We first explore sequence-structure space to generate globular scaffolds that stably adopt a defined conformation, in which the functional epitope is either occluded (a closed, inactive state, as in the caged systems) or exposed (an active state, as in the minibinder systems). To enable subsequent sensor-driven conformational switching, we focus on scaffolds containing at least one potentially switchable structural element with a solvent-exposed terminus, allowing its connection to the sensor domain.
 
-In the α/β example, a C-terminal helix packs against a β-sheet core in the closed state. Its position allows insertion of a photosensor between the core and the helix, while leaving the C-terminus available for functionalization.
-
 ## Starting structure
 
-In the first case, the study selected a previously designed α/β scaffold: PDB **2MR6**.
+In the first case, the study selected a previously designed α/β scaffold (PDB **2MR6**), with a C-terminal helix packs against a β-sheet core in the closed state. Its position allows insertion of a photosensor between the core and the helix, while leaving the C-terminus available for functionalization.
 
 | Stage | Procedure reported in the manuscript | Result |
 | --- | --- | --- |
