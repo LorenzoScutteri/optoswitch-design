@@ -13,7 +13,7 @@ To achieve this versatility, our approach decomposes an allosteric sensor-respon
 *1) De novo design of the responder domain single-state structure. 2) Starting from the single-state responder domain, de novo design of multi-state responders that undergo controlled conformational switching between distinct states. 3) De novo design of sensor-responder coupling to enable allosteric control of responder conformational switching, combining deep learning-guided junction design and Mutual Information (MI) analysis to select regions that precisely modulate coupling between sensor and responder domains. Together, the intrinsic conformational stability of the selected responder domain and the strength of sensor-responder allosteric coupling (α) jointly determine the magnitude of the stimulus-regulated activity.*
 
 
-> **Documentation preview.** The four guides describe the methods and results reported in the manuscript. This draft contains no executable scripts, simulation files or tested installation commands.
+> **Documentation preview.** The four guides describe the methods and results reported in the manuscript.
 
 ## Design guides
 
