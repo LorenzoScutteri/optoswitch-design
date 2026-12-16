@@ -3,15 +3,15 @@
 
 Run from the directory containing file.pdb and run1/ through run5/. Each run
 must contain trajectory.xtc with the same atom order as the shared topology.
-Each run produces MI-matrix.csv for all residue pairs and MI-value.txt for the
-selected pair.
+Each run writes MI-matrix.csv for all pairs and MI-value.txt for the selected
+pair, in nats. Repeating a run replaces its two output files.
 
 For sensor–responder coupling, select the last residue of the LOV2 Jα helix
 and the first residue of the switchable element in the responder.
 
-Run with: python MI-analysis.py
-
-Alternatively, without modifying the source code: python MI-analysis.py --residues 178 179 run1 run3
+Examples from examples/04-mutual-information/1-2191/
+    python ../../../scripts/MI-analysis.py
+    python ../../../scripts/MI-analysis.py --residues 178 179 run1 run3
 """
 
 import argparse
@@ -79,7 +79,7 @@ def parse_args() -> argparse.Namespace:
         nargs=2,
         default=(178, 179),
         metavar=("I", "J"),
-        help="PDB residue numbers for MI-value.txt (default: 254 255).",
+        help="PDB residue numbers for MI-value.txt (default for 1-2191: 178 179).",
     )
     parser.add_argument(
         "--start-frame",
@@ -152,4 +152,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
