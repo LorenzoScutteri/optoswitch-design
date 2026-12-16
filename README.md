@@ -1,4 +1,4 @@
-# De novo design of optoswitches
+# De novo Design of Dynamic Multi-domain Proteins with Programmable Allosteric Communication
 
 In these light-regulated proteins, the LOV2 photosensor controls a distant switchable element in a *de novo* designed responder. We independently tune the energy difference between responder conformations (**ΔE**) and the strength of sensor–responder coupling (**α**).
 
