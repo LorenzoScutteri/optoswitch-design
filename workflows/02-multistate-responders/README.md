@@ -2,21 +2,30 @@
 
 # De novo design of multi-state responders
 
-The Closed and Open reference sequences each favor a different conformation. Multi-state design seeks a **single sequence compatible with both**. The target is a tunable balance between helix docking and release while the responder core remains folded.
+**Step 2: Engineering conformational switchability**. In this step, we fine-tune interactions between the switchable structural elements and the responder core to convert initially stable scaffolds into dynamic systems capable of undergoing conformational transitions. The goal is to establish an energetic balance that allows the switchable elements to rearrange while preserving the overall integrity of the responder scaffold. To identify sequences capable of adopting alternative conformations, we first computationally generate ensembles of structural states in which the functional epitope is exposed, occluded or disrupted. This is achieved by combining steered molecular dynamics (MD) simulations with deep learning-based backbone generation. We then identify sequences compatible with both conformations through a combination of deep learning-based and physics-based multi-state sequence design. By tuning the strength of interactions between the switchable elements and the responder core, we modulate the energetic landscape of the transition and thereby control the intrinsic switchability of the responder.
 
-## Build an open-state reference
+## Open state design
 
-Start from the [relaxed closed-state scaffold](../01-responder-domain/README.md). Figure 1b places open-state modeling at the start of the multi-state route. Extended Data Figure 1a–b shows the same preparation alongside scaffold selection.
+We first investigated whether a *de novo* designed responder domain with an α/β topology could be engineered to support two distinct conformational states of its C-terminal helix: a closed state (state 1) and an open state (state 2).
 
-1. **Displace the helix.** In steered molecular dynamics, the authors anchored the core and pulled perpendicular to the helix axis. They selected frames with a displaced helix and a folded core. The reported simulations lasted 10 ns, with a pulling rate of 0.8 nm/ns and a spring constant of 1,000 kJ mol⁻¹ nm⁻².
-2. **Restore the core.** After alignment, the authors grafted the displaced segment (112–130) onto the closed-state core (1–109) and rebuilt residues 110–111 with RosettaRemodel. These positions use the scaffold numbering in Methods.
-3. **Diversify and evaluate.** RFdiffusion partial diffusion produced 10 backbone models. ProteinMPNN generated 1,000 sequences in total. The authors used ColabFold in single-sequence mode and ranked the AlphaFold2 predictions by pLDDT to select an open-state design.
+1. **Generating a structural model in the open state.** To generate an open state from the closed state conformation, we employed steered molecular dynamics (MD) simulations, applying a pulling force along a reaction coordinate perpendicular to the C-terminal helix, while fixing the protein core as an anchor. Representative frames in which the C-terminal helix was displaced, yet the scaffold remained folded, were extracted from the simulation trajectory.
+2. **Preserving the integrity of the responder core.** To preserve the integrity of the core structure from any disruptions potentially introduced by the pulling force, we aligned the open and closed state structures, and grafted the C-terminal helix (residues 112-130) from the open conformation back onto the closed state core structure (residues 1-109). The region linking the helix to the core (residues 110-111) was redesigned using RosettaRemodel.
+3. **Sequence design in the open state.** To generate structural diversity around the open state conformation and ensure designability, we generated 10 structures using the partial diffusion mode of RFdiffusion3 and performed subsequent sequence design using ProteinMPNN, yielding 1000 sequences in total which were refolded with ColabFold in single sequence mode and ranked based on the AlphaFold2 confidence metric (pLDDT), and the top-scoring design representing the open state was selected for experimental characterization and for multi-state design calculations.
 
-The selected model is one representative of the flexible open-state ensemble. A high-confidence prediction alone does not establish switching between states.
+## Multi-state design
+
+...... continue here
+
+
+Exploring sequences spanning a broad range of helix-core interaction strengths, quantified by the conformational energy difference between the two states (ΔE), would increase the likelihood of identifying dynamic switches. This strategy would also allow us to establish whether the conformational equilibrium of the responder domain could be rationally tuned before coupling it to the light-driven sensor, which would subsequently control the transition between closed and open states.
+
+To this end, we focused on residues at the interface between the scaffold core and the switchable element in the closed state and performed multi-state design calculations combining classical Rosetta-based energy optimization with deep learning-guided sequence design, to identify mutations compatible with both conformational states.
+
+The authors used a Rosetta-based genetic algorithm to explore substitutions at the helix–core interface. They threaded each candidate onto both reference states with Rosetta CoupledMoves, relaxed the models and evaluated the energies.
 
 ## Evaluate sequences in both states
 
-The authors used a Rosetta-based genetic algorithm to explore substitutions at the helix–core interface. They threaded each candidate onto both reference states with Rosetta CoupledMoves, relaxed the models and evaluated the energies.
+
 
 | Quantity | Interpretation |
 | --- | --- |
