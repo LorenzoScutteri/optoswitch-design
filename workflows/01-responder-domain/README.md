@@ -8,7 +8,9 @@ Our approach comprises three main design steps (**Fig. 1b**).
 
 ## Starting structure
 
-In the first case, the study selected a previously designed α/β scaffold (PDB **2MR6**), with a C-terminal helix packs against a β-sheet core in the closed state. Its position allows insertion of a photosensor between the core and the helix, while leaving the C-terminus available for functionalization.
+In the first case, the study selected a previously designed α/β scaffold (PDB **2MR6**), with a C-terminal helix packs against a β-sheet core in the closed state. Its position allows insertion of the sensor domain in the loop connecting the core and the helix of the scaffold. Responder domains bearing a C-terminal α-helical switchable element are ideally suited for caging functional linear epitopes.
+
+In the second case, the study selected a *de novo* designed miniprotein binder targeting GPCRs (...
 
 | Stage | Procedure reported in the manuscript | Result |
 | --- | --- | --- |
