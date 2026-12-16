@@ -4,11 +4,11 @@ We set out to develop a general computational framework for designing multi-doma
 
 To achieve this versatility, our approach decomposes an allosteric sensor-responder protein switch into three independently engineerable components, corresponding to the three main design steps described below (**Fig. 1b**): the responder fold and its function, the energetic landscape governing transitions between functional states, and the interdomain region mediating allosteric communication between the sensor and responder domains. This modularity enables the design of multi-domain switches with diverse architectures, functions and mechanisms of allosteric regulation.
 
-[Design guides](#design-guides) · [MI analysis](workflows/04-mutual-information/README.md) · [Construct index](docs/constructs.md) · [Citation](#citation)
+[Design guides](#design-guides) · [Citation](#citation)
 
 [![Figure 1b. A single-state responder can proceed directly to sensor coupling or undergo multi-state design first. Linker design tunes communication between LOV2 and the switchable element.](/figure-1b.webp)](/figure-1b.webp)
 
-*Figure 1b. The two routes to a light-regulated responder. Select the figure to view it at full resolution.*
+*Figure 1b. Deep learning-guided de novo design of dynamic multi-domain protein switches.*
 
 > **Documentation preview.** The four guides describe the methods and results reported in the manuscript. This draft contains no executable scripts, simulation files or tested installation commands.
 
