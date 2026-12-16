@@ -19,21 +19,14 @@ To achieve this versatility, our approach decomposes an allosteric sensor-respon
 
 | Component | Scientific question | Result |
 | --- | --- | --- |
-| [1 · Responder domain](workflows/01-responder-domain/README.md) | Which part of the scaffold can move while the core stays folded? | A single-state reference structure |
-| [2 · Multi-state responders](workflows/02-multistate-responders/README.md) | Which sequences accommodate both docked and undocked conformations? | Models of both states and their energy difference, ΔE |
-| [3 · Sensor–responder coupling](workflows/03-sensor-responder-coupling/README.md) | How does the LOV2 junction connect the sensor to the switchable element? | Fusion models with alternative linkers |
-| [Analysis · Mutual information](workflows/04-mutual-information/README.md) | How strongly are fluctuations at the two junction residues statistically linked? | An estimate of α for each replica and a summary across replicas |
+| [1 · Responder domain](workflows/01-responder-domain/README.md) | Which target protein do you want to engineer into a protein switch? | Explore sequence-structure space to generate globular scaffolds that stably adopt a defined conformation |
+| [2 · Multi-state responders](workflows/02-multistate-responders/README.md) | Do you need intristinc conformational switchability in the responder domain? | Dynamic variants of the responder domain capable of undergoing conformational transitions |
+| [3 · Sensor–responder coupling](workflows/03-sensor-responder-coupling/README.md) | How does stimulus-sensing trigger the intended switching dynamics? | *De novo* design of sensor-responder coupling to enable stimulus-dependent control of responder conformations |
+| [Analysis · Mutual information](workflows/04-mutual-information/README.md) | Can we tune the allosteric communication from sensor to responder? | The interdomain allosteric coupling can be tuned to control stimulus-dependent switching dynamics |
 
-**Choose a route.** For a single-state responder, proceed from Step 1 to Step 3. To tune intrinsic switchability first, include Step 2. Mutual information (MI) analysis of equilibrium molecular dynamics trajectories informs linker selection in Step 3.
+**Choose a design route.** These initial scaffolds provide the structural foundation for two subsequent design routes: engineering sensor coupling directly (**Step 3**), or first introducing intrinsic conformational switchability into the responder (**Step 2**) before establishing sensor coupling (**Step 3**). As described below, the choice between these routes depends on the topology and intrinsic conformational stability of the responder scaffold and its functional epitope, allowing programmable control of protein function across diverse responder domains.
 
-## Follow a design through the paper
-
-The [construct index](docs/constructs.md) connects the designs in Supplementary Tables S1–S5 to the two comparisons in Figure 3.
-
-- **Hold the responder fixed.** Compare Closed-LOV2 without a linker and with linkers #1–#5. Figure 3d relates the calculated coupling to the measured dark-to-light fluorescence ratio.
-- **Compare responders at matched coupling.** Figure 3e compares Closed, Open, Switch #1 and Switch #3 at α = 0.5. We estimated the fluorescence ratios from each linker series by regression.
-
-The guides focus on the α/β responder with a switchable C-terminal helix. [The minibinder example](workflows/03-sensor-responder-coupling/README.md#joint-design) illustrates how the same framework can combine scaffold and junction design.
+Together, these three steps provide a modular strategy for designing multi-domain protein switches in which responder conformational dynamics and sensor-responder allosteric coupling can be independently engineered to achieve programmable control of protein function. When sequential design does not yield optimal control, Steps 1 and 3 can instead be merged to co-design the responder scaffold and sensor junction, maximizing allosteric communication between the domains.
 
 ## Citation
 
