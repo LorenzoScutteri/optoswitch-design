@@ -4,7 +4,7 @@ In these light-regulated proteins, the LOV2 photosensor controls a distant switc
 
 [Design guides](#design-guides) · [MI analysis](workflows/04-mutual-information/README.md) · [Construct index](docs/constructs.md) · [Citation](#citation)
 
-[![Figure 1b. A single-state responder can proceed directly to sensor coupling or undergo multi-state design first. Linker design tunes communication between LOV2 and the switchable element.](docs/figures/figure-1b.webp)](docs/figures/figure-1b.webp)
+[![Figure 1b. A single-state responder can proceed directly to sensor coupling or undergo multi-state design first. Linker design tunes communication between LOV2 and the switchable element.](/Fig1b.png)](/Fig1b.png)
 
 *Figure 1b. The two routes to a light-regulated responder. Select the figure to view it at full resolution.*
 
