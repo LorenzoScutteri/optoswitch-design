@@ -9,6 +9,7 @@ To achieve this versatility, our approach decomposes an allosteric sensor-respon
 [![Figure 1b. A single-state responder can proceed directly to sensor coupling or undergo multi-state design first. Linker design tunes communication between LOV2 and the switchable element.](/figure-1b.webp)](/figure-1b.webp)
 
 *Figure 1b. Deep learning-guided de novo design of dynamic multi-domain protein switches.*
+
 *1) De novo design of the responder domain single-state structure. 2) Starting from the single-state responder domain, de novo design of multi-state responders that undergo controlled conformational switching between distinct states. 3) De novo design of sensor-responder coupling to enable allosteric control of responder conformational switching, combining deep learning-guided junction design and Mutual Information (MI) analysis to select regions that precisely modulate coupling between sensor and responder domains. Together, the intrinsic conformational stability of the selected responder domain and the strength of sensor-responder allosteric coupling (α) jointly determine the magnitude of the stimulus-regulated activity.*
 
 
