@@ -14,5 +14,5 @@ In the second case, we sought to expand the functional repertoire of our platfor
 
 ## Choose the next step
 
-- [*De novo* design multi-state responders](../02-multistate-responders/README.md) to tune the intrinsic conformational equilibrium.
-- [*De novo* design sensor–responder coupling](../03-sensor-responder-coupling/README.md) to couple a selected single-state responder directly to LOV2.
+- [*De novo* design multi-state responders](../02-multistate-responders/README.md) to fine-tune the intrinsic conformational switchability of the responder domain.
+- [*De novo* design sensor–responder coupling](../03-sensor-responder-coupling/README.md) to allosterically couple a selected single-state responder to the sensor domain.
