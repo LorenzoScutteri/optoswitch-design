@@ -1,6 +1,8 @@
 # De novo Design of Dynamic Multi-domain Proteins with Programmable Allosteric Communication
 
-In these light-regulated proteins, the LOV2 photosensor controls a distant switchable element in a *de novo* designed responder. We independently tune the energy difference between responder conformations (**ΔE**) and the strength of sensor–responder coupling (**α**).
+We set out to develop a general computational framework for designing multi-domain dynamic protein switches, in which a stimulus-sensing domain allosterically regulates a responder domain through long-range intramolecular conformational changes. Our design strategy was guided by three key goals. First, to enable functional regulation over long distances, we sought to quantitatively program the propagation of conformational changes between independently switchable sensor and responder domains. Second, to establish the generality of our approach, we aimed to de novo design responder scaffolds with diverse switchable elements and topologies. Third, to encode a broad range of stimulus-regulated protein functions, we sought to engineer conformational transitions that selectively expose, occlude or disrupt functional epitopes.
+
+To achieve this versatility, our approach decomposes an allosteric sensor-responder protein switch into three independently engineerable components, corresponding to the three main design steps described below (**Fig. 1b**): the responder fold and its function, the energetic landscape governing transitions between functional states, and the interdomain region mediating allosteric communication between the sensor and responder domains. This modularity enables the design of multi-domain switches with diverse architectures, functions and mechanisms of allosteric regulation.
 
 [Design guides](#design-guides) · [MI analysis](workflows/04-mutual-information/README.md) · [Construct index](docs/constructs.md) · [Citation](#citation)
 
