@@ -11,7 +11,7 @@ The analysis uses an equilibrium trajectory with matching topology and a constru
 | Task | Tools and conditions reported in Methods |
 | --- | --- |
 | Prepare and simulate the system | CHARMM-GUI, GROMACS 2020.5, CHARMM36m for proteins, TIP3P water, 298 K, 1 bar and a 2 fs integration step |
-| Sample the dynamics | Four or five independent 500 ns production runs per system |
+| Sample the dynamics | Five independent 500 ns production runs per system |
 | Extract residue time series | MDAnalysis |
 | Estimate pairwise MI | scikit-learn, using `mutual_info_score` |
 
