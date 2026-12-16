@@ -1,5 +1,0 @@
-# Keep generated outputs separate from the tracked files in expected/.
-/run*/MI-matrix.csv
-/run*/MI-value.txt
-/run*/.trajectory.xtc_offsets.*
-!/run*/trajectory.xtc
