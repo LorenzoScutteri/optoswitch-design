@@ -2,7 +2,7 @@
 
 # De novo design sensor–responder coupling
 
-In the α/β optoswitch, LOV2 connects the responder core to its switchable C-terminal helix. Blue light promotes release of the LOV2 Jα helix. The design question is how efficiently the junction transmits that change to the responder while preserving its intended conformation in the dark.
+**Step 3: Design of the allosterically coupled sensor-responder assembly**. Finally, we design the connection between the sensor and responder domains to enable stimulus-dependent control of responder conformations. To this end, we de novo design junctions connecting the sensor to the switchable elements of the responder scaffold. These junctions, which can range from a few residues to folded mini-domains, are generated through iterative cycles of deep learning-based backbone and sequence design.
 
 ## Design and evaluate the junction
 
