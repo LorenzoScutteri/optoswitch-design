@@ -50,4 +50,4 @@ The script, file formats, residue indices, treatment of trimmed inputs, standard
 
 **Manuscript guide** · Figure 3c–e, Extended Data Figure 3 and Tables S2–S5. See Methods, *Equilibrium molecular dynamics (MD) simulations* and *Mutual information (MI) analysis of sensor-responder allosteric coupling (α)*.
 
-[Return to junction design](../03-sensor-responder-coupling/README.md) · [Browse the construct index](../../docs/constructs.md)
+[Return to junction design](../03-sensor-responder-coupling/README.md)
