@@ -28,18 +28,8 @@ To compute the energy difference (∆E) between the two states, we threaded the 
 
 | Quantity | Interpretation |
 | --- | --- |
-| Multi-state fitness | Objective used during sequence search, defined in the multi-state design Methods |
+| Multi-state fitness function | Objective used during sequence search, defined in the multi-state design Methods |
 | ΔE | Energy difference between the relaxed state models, reported in Rosetta energy units (REU) |
-| sfCherry2 complementation | Experimental readout of relative state populations, shown alongside ΔE in Figure 2i |
-
-## Example and interpretation
-
-[Table S1](../../docs/constructs.md#responders) lists Closed, Open and Switch #1–#9. **Switch #1 and Switch #3** also appear in the LOV2 linker series. For either switch, a complete computational comparison would include both state models, each state’s energy and the reported ΔE. Figure 3b depicts the magnitude of ΔE. The original scoring code is needed to confirm the subtraction order for signed values.
-
-## What a reproducible example needs
-
-The starting coordinates, steered MD inputs and selected frame, grafting and remodeling files, model and sequence design settings, both state templates and the original scoring protocol. The study totals above describe the full search. Example sizes and settings remain to be verified with the original scripts.
-
-**Manuscript guide** · Figures 1b and 2, Extended Data Figures 1a–c and 2, Figures S1–S3 and Table S1. See Methods on open-state scaffold design, steered MD and multi-state design.
+| sfCherry2 complementation | Experimental readout of relative state populations |
 
 [Previous · Responder domain](../01-responder-domain/README.md) · [Next · Sensor–responder coupling](../03-sensor-responder-coupling/README.md)
