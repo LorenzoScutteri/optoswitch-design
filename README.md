@@ -1,4 +1,4 @@
-# De novo Design of Dynamic Multi-domain Proteins with Programmable Allosteric Communication
+# *De novo* Design of Dynamic Multi-domain Proteins with Programmable Allosteric Communication
 
 We set out to develop a general computational framework for designing multi-domain dynamic protein switches, in which a stimulus-sensing domain allosterically regulates a responder domain through long-range intramolecular conformational changes. Our design strategy was guided by three key goals. First, to enable functional regulation over long distances, we sought to quantitatively program the propagation of conformational changes between independently switchable sensor and responder domains. Second, to establish the generality of our approach, we aimed to de novo design responder scaffolds with diverse switchable elements and topologies. Third, to encode a broad range of stimulus-regulated protein functions, we sought to engineer conformational transitions that selectively expose, occlude or disrupt functional epitopes.
 
