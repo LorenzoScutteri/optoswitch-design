@@ -14,18 +14,17 @@ We first investigated whether a *de novo* designed responder domain with an α/�
 
 ## Multi-state design
 
-...... continue here
-
-
 Exploring sequences spanning a broad range of helix-core interaction strengths, quantified by the conformational energy difference between the two states (ΔE), would increase the likelihood of identifying dynamic switches. This strategy would also allow us to establish whether the conformational equilibrium of the responder domain could be rationally tuned before coupling it to the light-driven sensor, which would subsequently control the transition between closed and open states.
 
-To this end, we focused on residues at the interface between the scaffold core and the switchable element in the closed state and performed multi-state design calculations combining classical Rosetta-based energy optimization with deep learning-guided sequence design, to identify mutations compatible with both conformational states.
-
-The authors used a Rosetta-based genetic algorithm to explore substitutions at the helix–core interface. They threaded each candidate onto both reference states with Rosetta CoupledMoves, relaxed the models and evaluated the energies.
+To generate sequences switching between closed and open states, we focused on residues at the interface between the scaffold core and the switchable element in the closed state to identify mutations aimed at minimizing the energy difference (∆E) and enable reversible switching between the two states. To this end, we applied a Rosetta-based multi-state design protocol, combining atomistic modeling with a genetic algorithm to optimize amino acid sequences across multiple conformations. The following fitness function was employed, where M1 represents the initial energy of the model in the open state and M2 represents the initial energy of the model in the closed state: 
+ 
+<img width="948" height="72" alt="image" src="https://github.com/user-attachments/assets/ffbb1ce3-a4a6-4b26-9ecf-6dd07f179387" />
 
 ## Evaluate sequences in both states
 
+Firstly, the propensity of the designed sequences to fold into the closed or open state can be evaluated through deep-learning guided structure prediction methods, such as AlphaFold 3.
 
+To compute the energy difference (∆E) between the two states, we threaded the designed sequences back onto both closed and open state structures using Rosetta CoupledMoves, followed by model relaxation.
 
 | Quantity | Interpretation |
 | --- | --- |
