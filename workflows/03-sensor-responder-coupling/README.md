@@ -4,29 +4,16 @@
 
 **Step 3: Design of the allosterically coupled sensor-responder assembly**. Finally, we design the connection between the sensor and responder domains to enable stimulus-dependent control of responder conformations. To this end, we de novo design junctions connecting the sensor to the switchable elements of the responder scaffold. These junctions, which can range from a few residues to folded mini-domains, are generated through iterative cycles of deep learning-based backbone and sequence design.
 
-## Design and evaluate the junction
+## *De novo* design of junction regions for LOV2 sensor-responder fusion α/β proteins with switchable C-terminal helix (step 1 or step 2 --> step 3)
 
-The starting models combine LOV2 with either a [single-state](../01-responder-domain/README.md) or a [multi-state](../02-multistate-responders/README.md) responder. The authors evaluated both the placement of the sensor and the junction leading from Jα to the switchable element.
+Light-responsive protein switches can be designed by coupling the LOV2 sensor domain with either a [single-state](../01-responder-domain/README.md) or a [multi-state](../02-multistate-responders/README.md) responder.
 
-1. **Vary the junction.** The study varied linker length, redesigned positions −2 to +2 at the junction, or combined both changes. ProteinMPNN generated 1,000 variants in the reported design calculation.
-2. **Rank sequences.** The authors considered amino acid frequency distributions and the helical propensity predicted by HHpred.
+1. **LOV2 grafting.** To LOV2 sensor domain is grafted into the responder domain at the junction connecting the scaffold core (residues 1-110) and the switchable element (residues 111-130).
+2. **Junction design.** The study varied linker length, redesigned positions −2 to +2 at the junction, or combined both changes. ProteinMPNN generated 1,000 variants in the reported design calculation.**Rank sequences.** The authors considered amino acid frequency distributions and the helical propensity predicted by HHpred.
 3. **Compare fusion models.** AlphaFold 3 provided structural predictions. Linker pLDDT indicated model confidence. Structural similarity across the five leading models served as an indirect measure of rigidity. The authors excluded designs that substantially perturbed the intended responder conformation in the dark.
 4. **Evaluate coupling.** The authors estimated α for representative constructs using [mutual information from equilibrium MD](../04-mutual-information/README.md). That estimate informed further junction design.
 
-Extended Data Figure 1e illustrates one helical-linker design. The four-alanine intermediate belongs to that example. The other junctions vary in length and sequence.
-
-## Compare the linker series
-
-| Responder | Fusion designs | Sequence source | Coupling comparison |
-| --- | --- | --- | --- |
-| Closed | No linker and linkers #1–#5 | Table S2 | Figure 3c–d |
-| Open | No linker and linkers #1–#4 | Table S3 | Extended Data Figure 3a |
-| Switch #1 | No linker and linkers #1–#3 | Table S4 | Extended Data Figure 3b |
-| Switch #3 | No linker and linkers #1–#3 | Table S5 | Extended Data Figure 3c |
-
-For a first comparison, follow **Closed-LOV2 with linker #5** from [Table S2](../../docs/constructs.md#lov2-fusions) to Figure 3d. The x-axis reports coupling from MI. The y-axis reports the experimentally measured dark-to-light fluorescence ratio. Structural confidence, estimated rigidity and MI each answer a different question.
-
-## Joint design
+## *De novo design* of light-switchable miniprotein antagonists targeting CXCR4 (merge step 1 + step 3)
 
 The CXCR4 minibinder illustrates another route. In Strategy 2, the authors combined Steps 1 and 3 by rebuilding the scaffold around LOV2 while preserving the binding motifs. This case bypasses multi-state design. It is described separately in Figure 5, Extended Data Figures 9–10, Figures S11–S12 and Table S8. The α/β workflow above describes the C-terminal helix system only.
 
