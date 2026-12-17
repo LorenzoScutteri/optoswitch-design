@@ -2,6 +2,11 @@
 
 # Mutual information analysis of sensor–responder allosteric coupling (α)
 
+...adjust and avoid redundancy...
+**Step 3: Design of the allosterically coupled sensor-responder assembly**. Finally, we design the connection between the sensor and responder domains to enable stimulus-dependent control of responder conformations. To this end, we de novo design junctions connecting the sensor to the switchable elements of the responder scaffold. These junctions, which can range from a few residues to folded mini-domains, are generated through iterative cycles of deep learning-based backbone and sequence design.
+
+Their properties, including length and structural rigidity, are tuned to modulate the strength of interdomain allosteric coupling: greater rigidity generally promotes stronger coupling, whereas increased flexibility can attenuate it. We evaluate the resulting coupling using mutual information (MI) analyses of physics-based simulations (Methods) and use these insights to guide iterative optimization. Ultimately, sensor-responder coupling determines how effectively a stimulus shifts the population of molecules between functional conformational states, thereby controlling the magnitude of stimulus-induced changes in responder activity.
+
 For each equilibrium molecular dynamics (MD) replica, the study estimates **α from one entry of a residue-by-residue mutual information matrix**. The selected residues are the last residue of the LOV2 Jα helix and the first residue of the responder’s switchable element. This pair provides a proxy for interdomain coupling.
 
 ## Inputs and software
