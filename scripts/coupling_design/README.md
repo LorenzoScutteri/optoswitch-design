@@ -1,4 +1,4 @@
-# coupling_design
+# Coupling Design
 
 Insert a domain into a binder while keeping its target present, design
 sequences for it, and rank them by predicted complex structure. One PDB in,
@@ -115,7 +115,7 @@ environment; `run/run_af3.py` is the entry point `coupling` calls.
 > yourself. `doctor` checks that the runner is reachable but cannot obtain
 > weights for you.
 
-## 2. Install coupling_design itself
+## 2. Install Coupling Design itself
 
 `coupling` runs inside the **`rfd3`** environment, because that is where
 the `rfd3` and `mpnn` binaries live. It shells out to the other
