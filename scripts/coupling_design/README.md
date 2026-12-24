@@ -347,9 +347,10 @@ predict:
 
 One directory of CIFs per chain, relative to the project root. The
 target's own template is written from `input_pdb` automatically, so only
-the inserted domain needs configuring. See
-[`templates/README.md`](templates/README.md) for what ships and where it
-came from.
+the inserted domain needs configuring.
+
+The LOV2 template that ships in `templates/lov2/` is **PDB 4WF0**
+(*Avena sativa* phototropin-1 LOV2, CC0 / public domain).
 
 ## Structure prediction
 
