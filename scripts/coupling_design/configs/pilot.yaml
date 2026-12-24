@@ -1,0 +1,69 @@
+# PILOT: a few designs, all the way through to ranked Boltz-2 predictions.
+#
+#   3 topologies x 4 backbones      = 12 backbones
+#   12 backbones  x 2 sequences     = 24 complexes predicted
+#
+# ~15 min on one L40S. This is the config to run FIRST: it exercises every
+# stage and produces real, rankable designs -- just few of them -- before
+# you commit to configs/cxcr4_lov2.yaml, which is 4000 designs per topology.
+
+run_id: pilot
+input_pdb: structures/cxcr4_lov2_minibinder.pdb
+
+environments:
+  models: {conda: rfd3}
+  boltz2: {conda: boltz}
+  af3:    {conda: af3, cwd: "${COUPLING_AF3_DIR}"}
+
+target_chains: [B]
+
+topologies:
+  ins1: "A1-19,5-30,C406-545,1-10,A33-51,4-20,A62-74,/0,B75-250"
+  ins2: "A1-19,5-30,A33-51,5-30,C406-545,4-25,A62-74,/0,B75-250"
+  ins3: "A33-51,1-20,A1-19,5-30,C406-545,5-30,A62-74,/0,B75-250"
+
+generate:
+  n_designs: 4               # per topology
+  diffusion_batch_size: 4    # one batch per topology
+  ckpt_path: "${COUPLING_RFD3_CKPT}"
+
+design:
+  checkpoint: "${COUPLING_MPNN_CKPT:-~/.foundry/checkpoints/solublempnn_v_48_020.pt}"
+  model_type: protein_mpnn
+  is_legacy_weights: true
+  seqs_per_backbone: 2
+  batch_size: 2
+  temperature: 0.1
+  chunk_size: 12             # all 12 backbones in ONE mpnn process
+
+predict:
+  engine: boltz2
+  options:
+    conda: boltz
+    cache: "${COUPLING_BOLTZ_CACHE}"
+    use_msa: false           # de novo designs: single-sequence MSA
+    # Templates are REQUIRED for meaningful scores, not an optimisation.
+    # The target is a GPCR: with a single-sequence MSA and no template
+    # Boltz-2 folds it at ptm ~0.54 instead of ~0.91, and since iptm scores
+    # an interface between two chains, a misfolded target makes iptm
+    # meaningless.
+    #
+    # Only the INSERTED DOMAIN is listed here. The target's template is
+    # written automatically from input_pdb at predict time -- it is in
+    # there by construction. Chain labels are positional: A is the designed
+    # chain, B the first target. One directory of CIFs per chain.
+    templates:
+      A: templates/lov2    # inserted domain
+
+# Thresholds are 0 ON PURPOSE: the pilot RANKS instead of gating, so you
+# always get output and can see the true score distribution rather than an
+# empty selection that looks like a crash. Use the thresholds in
+# configs/cxcr4_lov2.yaml for the real run.
+filter:
+  keep_per_topology: 3
+  min_iptm: 0.0
+  min_complex_iplddt: 0.0
+  rank_by: iptm
+
+refine:
+  rounds: 0
