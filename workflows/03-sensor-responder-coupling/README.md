@@ -22,4 +22,15 @@ The *de novo* design of light-switchable miniprotein antagonists targeting CXCR4
 3. **Ranking**. Designs were filtered and ranked using predicted confidence (pLDDT), interface RMSD (CXCR4-aligned, computed on minibinder binding residues), monomer RMSD (to assess fold stability in the absence of CXCR4), and secondary structure content of the de novo junction regions to exclude excessive disorder or structural plasticity.
 4. **Iterative refinement**. The top 200 designs were then manually inspected to remove structures with potential membrane clashes or redundant architectures. Finally, iterative refinement was performed over three rounds of ProteinMPNN redesign (8 sequences per model) followed by structure prediction with AlphaFold 3 and Boltz-2. In each round, scores improved and models increasingly satisfied the selection criteria. A priori in silico thresholds were defined as pLDDT > 90, interface RMSD < 1 Å, monomer RMSD < 1 Å, and disordered secondary structure content in de novo junctions < 20%.
 
+[Design pipeline](../../scripts/coupling_design/README.md) · [Worked configuration](../../scripts/coupling_design/configs/cxcr4_lov2.yaml)
+
+Steps 1-4 above are implemented by `coupling_design`, which drives
+RFdiffusion3, ProteinMPNN and Boltz-2/AlphaFold 3 from a single
+configuration file and records every design in append-only manifests keyed
+by design ID. The preserved hotspots (M1-E19, V33-K51, V62-N74) and the
+three insertion classes are written as motif-scaffolding contigs, one line
+each, as `ins1`, `ins2` and `ins3` in the configuration. After sequence
+design a motif gate re-reads the hotspot sequences from the input
+structure and fails the run if any was overwritten.
+
 [Previous · Multi-state responders](../02-multistate-responders/README.md) · [Analysis · Mutual information](../04-mutual-information/README.md)

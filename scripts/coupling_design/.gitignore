@@ -1,0 +1,23 @@
+runs/
+*.cif
+*.cif.gz
+*.fa
+*.fasta
+*.out
+__pycache__/
+*.egg-info/
+.venv/
+
+# Prediction templates ship with the repo: they are inputs, not outputs.
+!templates/**/*.cif
+
+# Local machine paths -- never commit these.
+env.sh
+
+# Editor and OS scratch files -- these can carry old file contents back in.
+*.swp
+*.swo
+*~
+.DS_Store
+.idea/
+.vscode/

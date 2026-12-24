@@ -1,0 +1,71 @@
+# Light-controlled CXCR4 minibinder: insert AsLOV2 into the binder scaffold,
+# keeping CXCR4 present throughout so binding mode is preserved.
+#
+# Input chains (structures/cxcr4_lov2_minibinder.pdb):
+#   A 1-74     minibinder being rebuilt
+#   B 75-250   CXCR4, simplified model -- the TARGET, held fixed
+#   C 406-545  AsLOV2 photoswitch
+
+run_id: cxcr4_lov2
+input_pdb: structures/cxcr4_lov2_minibinder.pdb
+
+# rfd3/mpnn, boltz and AF3 live in SEPARATE conda environments. Each stage is
+# wrapped in `conda run -n <env>`, so one `coupling` process can drive all three.
+# Drop a block to use whatever environment coupling itself runs in.
+environments:
+  models: {conda: rfd3}        # provides rfd3 + mpnn
+  boltz2: {conda: boltz}       # provides boltz
+  af3:    {conda: af3, cwd: "${COUPLING_AF3_DIR}"}
+
+# Chains carried through as a separate entity. Sets the ':' break in output
+# FASTA. Lengths are read per design from RFD3's index map, never hardcoded.
+target_chains: [B]
+
+topologies:
+  ins1: "A1-19,5-30,C406-545,1-10,A33-51,4-20,A62-74,/0,B75-250"
+  ins2: "A1-19,5-30,A33-51,5-30,C406-545,4-25,A62-74,/0,B75-250"
+  ins3: "A33-51,1-20,A1-19,5-30,C406-545,5-30,A62-74,/0,B75-250"
+
+# Omit to auto-derive from the contigs (every token naming input residues).
+# fixed_atoms: [A1-19, A33-51, A62-74, C406-545, B75-250]
+
+generate:
+  n_designs: 4000            # per topology
+  diffusion_batch_size: 8    # GPU batching; 1 wastes most of the card
+  ckpt_path: "${COUPLING_RFD3_CKPT}"
+
+design:
+  checkpoint: "${COUPLING_MPNN_CKPT:-~/.foundry/checkpoints/solublempnn_v_48_020.pt}"
+  model_type: protein_mpnn
+  is_legacy_weights: true
+  seqs_per_backbone: 4
+  batch_size: 4
+  temperature: 0.1
+  chunk_size: 500            # structures per mpnn process
+
+predict:
+  engine: none               # none | boltz2 | af3
+  options:
+    conda: boltz             # env the predictor binary lives in
+    # --- boltz2 ---
+    cache: "${COUPLING_BOLTZ_CACHE}"
+    # Templates are required for meaningful scores: without one the GPCR
+    # target folds at ptm ~0.54 instead of ~0.91, and iptm over a misfolded
+    # target means nothing. The target's own template is written from
+    # input_pdb automatically; only the inserted domain is listed here.
+    templates:
+      A: templates/lov2    # inserted domain
+    # --- af3 ---
+    # runner: ${COUPLING_AF3_DIR}/run/run_af3.py
+    # seeds: [42]
+    # Single-sequence MSAs by default: these are de novo designs.
+    use_msa: false
+
+filter:
+  keep_per_topology: 500
+  min_iptm: 0.8              # boltz/screen.py default (use 0.7 for AF3)
+  min_complex_iplddt: 0.8    # boltz only
+  rank_by: iptm
+
+refine:
+  rounds: 0                  # set to 2 to reproduce the published loop
