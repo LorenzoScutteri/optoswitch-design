@@ -261,7 +261,7 @@ coupling -c configs/pilot.yaml status
 | `runs/pilot/sequences.jsonl` | one row per MPNN sequence |
 | `runs/pilot/predictions.jsonl` | **every** prediction + iptm / plddt scores |
 | `runs/pilot/selected.jsonl` | what survived the filter, ranked |
-| `designs_pilot.fasta` | **final designed sequences** (binder only) |
+| `designs_pilot.fasta` | final designed sequences (binder only) |
 | `designs_pilot_complex.fasta` | same, paired as `binder:target` |
 
 The manifests are append-only JSONL keyed by `design_id`, so re-running a
@@ -291,8 +291,8 @@ sbatch slurm/pilot.sbatch configs/cxcr4_lov2.yaml
 ```
 
 `configs/cxcr4_lov2.yaml` is the real thing: 4000 designs × 3 topologies
-and real thresholds (`iptm >= 0.8`, `complex_iplddt >= 0.8`). **Raise
-`--time` well past 1 hour** and consider splitting stages across jobs
+and real thresholds (`iptm >= 0.8`, `complex_iplddt >= 0.8`). Raise
+`--time` well past 1 hour and consider splitting stages across jobs
 (`slurm/generate.sbatch`, `slurm/design.sbatch`) rather than one long
 allocation.
 
@@ -333,7 +333,7 @@ mistake of leaving the target out of a contig.
 
 ## Templates
 
-Prediction templates are **required for meaningful scores**, not an
+Prediction templates are required for meaningful scores, not an
 optimisation. Without one the target folds from sequence alone, and since
 `iptm` scores the interface between two chains, a misfolded target makes
 every score meaningless.
@@ -378,8 +378,8 @@ AF3 needs `options.runner` pointing at `run_af3.py`.
 
 Two details worth knowing, both learned from real output:
 
-- **AF3 writes a `_summary_confidences.json` inside every
-  `seed-N_sample-M/` subdirectory as well as at the top level.** Collecting
+- AF3 writes a `_summary_confidences.json` inside every
+  `seed-N_sample-M/` subdirectory as well as at the top level. Collecting
   all of them duplicates each complex six times. The parser skips sample
   directories and keeps only the ranked top-level result.
 - Sequence IDs become filenames, so characters like `:` and `/` are
