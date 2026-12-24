@@ -19,9 +19,6 @@ nothing about the construct is hardcoded. The worked example is
 Everything is driven by one YAML config. Prediction is optional: with
 `predict.engine: none` the pipeline is complete and ends at sequences.
 
-**New here?** Work through sections 1–5 in order. A first run should be the
-pilot (`configs/pilot.yaml`): 12 backbones → 24 sequences → 24 predictions,
-about 15 minutes on one L40S, before you commit real GPU hours.
 
 ---
 
@@ -29,7 +26,7 @@ about 15 minutes on one L40S, before you commit real GPU hours.
 
 ## 1. Install the tools it drives
 
-This repo contains **no models and no weights**. It drives three external
+This repo contains no models and no weights. It drives three external
 tools, which live in three *separate* conda environments:
 
 | Environment | Provides | Used by |
@@ -56,7 +53,7 @@ Versions this was developed against: `rc-foundry` 0.1.11 (Python 3.12),
 ### 1.1 `rfd3` — RFdiffusion3 and ProteinMPNN
 
 Both CLIs come from [foundry](https://github.com/RosettaCommons/foundry),
-published as `rc-foundry`. It needs **Python ≥ 3.12**:
+published as `rc-foundry`. It needs Python ≥ 3.12:
 
 ```bash
 conda create -n rfd3 python=3.12 -y
@@ -178,13 +175,13 @@ source env.sh
 coupling -c configs/pilot.yaml doctor
 ```
 
-Takes seconds. **Exits non-zero if anything required is missing**, so it is
+Takes seconds. Exits non-zero if anything required is missing, so it is
 safe to branch on in a script. It checks the input PDB, that every motif
 named in the contigs actually exists in that PDB, all three conda
 environments, both checkpoints, the Boltz cache, SLURM and write
 permissions.
 
-Expected on a login node — this is a **pass**:
+Expected on a login node — this is a pass:
 
 ```
   [ok  ] rfd3 (env=rfd3)    .../envs/rfd3/bin/rfd3
@@ -259,7 +256,7 @@ coupling -c configs/pilot.yaml status
 | `runs/pilot/round0/backbones/` | RFD3 backbones |
 | `runs/pilot/designs.jsonl` | one row per backbone, with fixed-residue ranges |
 | `runs/pilot/sequences.jsonl` | one row per MPNN sequence |
-| `runs/pilot/predictions.jsonl` | **every** prediction + iptm / plddt scores |
+| `runs/pilot/predictions.jsonl` | every prediction + iptm / plddt scores |
 | `runs/pilot/selected.jsonl` | what survived the filter, ranked |
 | `designs_pilot.fasta` | final designed sequences (binder only) |
 | `designs_pilot_complex.fasta` | same, paired as `binder:target` |
@@ -349,8 +346,7 @@ One directory of CIFs per chain, relative to the project root. The
 target's own template is written from `input_pdb` automatically, so only
 the inserted domain needs configuring.
 
-The LOV2 template that ships in `templates/lov2/` is **PDB 4WF0**
-(*Avena sativa* phototropin-1 LOV2, CC0 / public domain).
+The LOV2 template that ships in `templates/lov2/` is PDB 4WF0.
 
 ## Structure prediction
 
@@ -363,7 +359,7 @@ predict:
   options:
     cache: "${COUPLING_BOLTZ_CACHE}"
     templates: {A: templates/lov2}
-    use_msa: false        # de novo designs: a real MSA buys nothing
+    use_msa: false      
 ```
 
 | | Boltz-2 | AlphaFold3 |
