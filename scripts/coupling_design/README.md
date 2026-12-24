@@ -303,8 +303,7 @@ Measured rates on L40S:
 | RFD3 | ~21 s / design at `diffusion_batch_size=1` |
 | Boltz-2 | ~5–9 s / prediction |
 
-`configs/cxcr4_lov2.yaml` uses `diffusion_batch_size: 8`, which should beat
-21 s/design substantially; `scripts/verify_batching.sh` measures it.
+`configs/cxcr4_lov2.yaml` uses `diffusion_batch_size: 8`; `scripts/verify_batching.sh` measures it.
 
 ---
 
@@ -399,48 +398,5 @@ Adding a third predictor means one class with a `predict()` method — see
 | `src/coupling_design/predictors/` | pluggable structure predictors |
 | `runs/<run_id>/` | all outputs; `designs.jsonl`, `sequences.jsonl` |
 
-## Two design decisions worth knowing
 
-**Nothing is looked up by filename.** Every stage reads facts from the
-manifest by `design_id`. The resolved fixed-residue set is written once, at
-generation time, and inherited through refinement.
 
-This matters because RFD3 names outputs from the input JSON's key, so two
-sweeps of the same topology produce byte-identical filenames with
-*different* contigs. Any later stage that recovered a design's metadata by
-parsing its name could silently pick the wrong index map, fix the wrong
-residues, and design over the motif. The motif gate (`coupling validate`)
-is the backstop: it reads the motif sequences out of the input PDB and
-fails the run if any designed sequence lost them. It is a hard gate, not a
-report — if it fails, the fixed-residue mapping is wrong and every sequence
-downstream is worthless.
-
-**MPNN runs one process for thousands of structures.** Its CLI takes a
-single structure, but the JSON config underneath carries an `inputs` list
-and the engine loads the checkpoint once, then iterates. Measured on the
-original run, one process per structure cost **9.8 s/structure — 10.4 h for
-3832 structures**, nearly all of it interpreter start-up and checkpoint
-loading. `design.chunk_size` controls how many structures go into each
-process.
-
-> Measure the speedup on your own hardware with:
->
-> ```bash
-> sbatch --gres=gpu:1 --time 1:00:00 \
->        --wrap "bash scripts/verify_batching.sh <rfd3_out_dir> 20"
-> ```
-
-Similarly `generate.diffusion_batch_size` defaults to 8, not 1; RFD3
-batches diffusion on the GPU, and `diffusion_batch_size=1` gives that up.
-
-## Tests
-
-No GPU and no weights needed:
-
-```bash
-python3 tests/test_pipeline.py     # or: pytest tests/
-```
-
-Tests that check the parsers against real campaign outputs are skipped
-unless `COUPLING_TEST_DATA_*` point at them, and the runner reports those
-skips rather than counting them as passes.
